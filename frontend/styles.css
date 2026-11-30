@@ -1,0 +1,301 @@
+:root {
+  --ink: #e7f0ff;
+  --muted: #93a6c9;
+  --line: rgba(120, 170, 255, 0.22);
+  --blue: #6eb6ff;
+  --blue-hot: #9fd0ff;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #000;
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+body { min-height: 100vh; }
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  mix-blend-mode: screen;
+}
+
+.orb-a {
+  width: 560px;
+  height: 560px;
+  left: -160px;
+  top: -180px;
+  background: radial-gradient(circle, rgba(120, 180, 255, 0.95) 0%, rgba(30, 80, 220, 0.45) 38%, transparent 68%);
+  animation: drift-a 22s ease-in-out infinite;
+}
+
+.orb-b {
+  width: 480px;
+  height: 480px;
+  right: -80px;
+  top: 8%;
+  background: radial-gradient(circle, rgba(70, 130, 255, 0.75) 0%, rgba(10, 40, 140, 0.25) 46%, transparent 70%);
+  animation: drift-b 26s ease-in-out infinite;
+}
+
+.orb-c {
+  width: 640px;
+  height: 420px;
+  left: 22%;
+  bottom: -200px;
+  background: radial-gradient(circle, rgba(40, 110, 255, 0.7) 0%, rgba(0, 30, 90, 0.2) 50%, transparent 72%);
+  animation: drift-c 24s ease-in-out infinite;
+}
+
+.orb-d {
+  width: 280px;
+  height: 280px;
+  right: 18%;
+  bottom: 12%;
+  background: radial-gradient(circle, rgba(180, 220, 255, 0.55) 0%, rgba(40, 90, 200, 0.15) 45%, transparent 70%);
+  animation: drift-d 18s ease-in-out infinite;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(#000, transparent 18%, transparent 82%, #000);
+}
+
+@keyframes drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(70px, 40px) scale(1.08); }
+}
+
+@keyframes drift-b {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-60px, 50px); }
+}
+
+@keyframes drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.06); }
+}
+
+@keyframes drift-d {
+  0%, 100% { transform: translate(0, 0); opacity: 0.85; }
+  50% { transform: translate(-30px, -40px); opacity: 1; }
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 22px 64px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  align-items: flex-end;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--blue);
+}
+
+h1 {
+  margin: 0;
+  font-size: 42px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 28px rgba(80, 150, 255, 0.45);
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--blue-hot);
+}
+
+.lede {
+  max-width: 460px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 18px;
+}
+
+.panel {
+  background: rgba(4, 8, 16, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow:
+    0 0 48px rgba(40, 100, 255, 0.12),
+    inset 0 0 60px rgba(50, 110, 255, 0.05);
+  backdrop-filter: blur(16px);
+}
+
+.controls { padding: 22px; }
+
+.controls label {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.controls label span {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #4d9bff;
+}
+
+button {
+  width: 100%;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #7eb6ff, #2f6fe0);
+  color: #041018;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(70, 140, 255, 0.55);
+}
+
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.hint {
+  min-height: 2.6em;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.stack { display: flex; flex-direction: column; gap: 18px; }
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.kpi {
+  padding: 16px 16px 14px;
+  background: rgba(4, 8, 16, 0.62);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: inset 0 0 30px rgba(40, 100, 255, 0.05);
+}
+
+.kpi p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kpi strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 18px rgba(110, 180, 255, 0.35);
+}
+
+.chart-panel, .tail { padding: 18px 18px 12px; }
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend span { display: flex; align-items: center; gap: 6px; }
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.swatch.body { background: #3d8dff; box-shadow: 0 0 8px #3d8dff; }
+.swatch.el { background: #d7e8ff; }
+.swatch.var { background: #7ee0ff; }
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.percentiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 16px;
+  padding-bottom: 8px;
+}
+
+.percentiles div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(120, 170, 255, 0.12);
+  padding-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.percentiles span { color: var(--muted); }
+
+@media (max-width: 860px) {
+  .layout, .top { display: block; }
+  .lede { margin-top: 12px; }
+  .kpis, .percentiles { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 32px; }
+  .controls { margin-bottom: 18px; }
+}

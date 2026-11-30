@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Loss Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="orb orb-d"></span>
+    <span class="vignette"></span>
+  </div>
+  <div class="page">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Financial risk model</p>
+        <h1>Portfolio loss lab</h1>
+      </div>
+      <p class="lede" id="source">
+        One-factor Monte Carlo on calibrated default probabilities.
+        A shared economic factor links defaults, and each path draws a loss given default.
+      </p>
+    </header>
+    <div class="layout">
+      <aside class="panel controls">
+        <h2>Simulation</h2>
+        <label for="n-sims">Paths <span id="n-sims-val">4,000</span></label>
+        <input id="n-sims" type="range" min="500" max="10000" step="500" value="4000">
+        <label for="n-loans">Loans in the book <span id="n-loans-val">2,500</span></label>
+        <input id="n-loans" type="range" min="500" max="8000" step="500" value="2500">
+        <label for="rho">Asset correlation <span id="rho-val">0.12</span></label>
+        <input id="rho" type="range" min="0" max="0.45" step="0.01" value="0.12">
+        <label for="lgd">Mean loss given default <span id="lgd-val">80%</span></label>
+        <input id="lgd" type="range" min="0.35" max="0.95" step="0.01" value="0.80">
+        <button id="run" type="button">Run simulation</button>
+        <p class="hint" id="status">Ready.</p>
+      </aside>
+      <div class="stack">
+        <section class="kpis" id="kpis"></section>
+        <section class="panel chart-panel">
+          <div class="chart-head">
+            <h2>Loss distribution</h2>
+            <div class="legend">
+              <span><i class="swatch body"></i> Simulated paths</span>
+              <span><i class="swatch el"></i> Expected loss</span>
+              <span><i class="swatch var"></i> 99% VaR</span>
+            </div>
+          </div>
+          <canvas id="chart" width="960" height="360"></canvas>
+        </section>
+        <section class="panel tail">
+          <h2>Loss percentiles</h2>
+          <div class="percentiles" id="percentiles"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
